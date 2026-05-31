@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: white;
+      background-image: url("Portfolio/image2/lego.jpg");
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    .main {
+      padding: 60px 80px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 40vh;
+      padding-bottom: 60px;
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .hero-text .greeting {
+      color: #3b82f6;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-text h1 {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero-text h1 span {
+      color: #3b82f6;
+    }
+
+    .hero-text .subtitle {
+      font-size: 16px;
+      color: #aaaaaa;
+      margin-bottom: 32px;
+    }
+
+    .hero-image {
+      width: 220px;
+      height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── Cards (Navigation) ── */
+    .card-container {
+      display: flex;
+      gap: 30px;
+      justify-content: space-between;
+      margin-bottom: 120px;
+    }
+
+    .card {
+      flex: 1;
+      height: 250px;
+      background: linear-gradient(to bottom, #000000, #3450cf);
+      overflow: hidden;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      font-family: 'Bebas Neue', sans-serif;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      opacity: 0.85;
+    }
+
+    /* ── About Section ── */
+    .about-section {
+      min-height: 20vh;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .about-section h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: white;
+    }
+
+    .about-section h3 {
+      font-size: 18px;
+      font-weight: 400;
+      color: #cccccc;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-section h3 b {
+      color: white;
+    }
+
+    /* ── Projects Section ── */
+    .projects-section {
+      min-height: 50vh;
+      padding: 80px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .projects-section h2 {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      color: white;
+      text-align: center;
+      letter-spacing: 4px;
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .projects-section h2 span {
+      color: #3b82f6;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      height: 250px;
+      background: linear-gradient(to bottom, #111111, #3450cf);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-card .project-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    }
+
+    .project-card .project-info h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .project-card .project-info p {
+      font-size: 12px;
+      color: #aaaaaa;
+    }
+
+    /* ── Certificates Section ── */
+    .certificates-section {
+      min-height: 50vh;
+      padding: 80px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    .certificates-section h2 {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 50px;
+      color: white;
+      letter-spacing: 4px;
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .certificates-section h2 span {
+      color: #3b82f6;
+    }
+
+    .cert-grid {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cert-card {
+      width: 330px;
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.2s;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .cert-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+    }
+
+    .cert-card .cert-info {
+      padding: 14px;
+    }
+
+    .cert-card .cert-info h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .cert-card .cert-info p {
+      font-size: 12px;
+      color: #aaaaaa;
+    }
+
+    /* ── Socials + Skills Section ── */
+    .socials-section {
+      min-height: 30vh;
+      padding: 80px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .socials-section h2 {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      color: white;
+      text-align: center;
+      letter-spacing: 4px;
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .socials-section h2 span {
+      color: #3b82f6;
+    }
+
+    .socials-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .social-link {
+      background: linear-gradient(to bottom, #111111, #3450cf);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .social-link2 {
+      background: linear-gradient(to bottom, #c75621, #cf3475);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .social-link:hover,
+    .social-link2:hover {
+      transform: translateY(-3px);
+      opacity: 0.85;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="main">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="greeting">Hi!, I'm Ferdinand Paul F. Palma</p>
+        <h1>I will create<br>projects with a <span>passion.</span></h1>
+        <p class="subtitle">BSIT Student based in Philippines.</p>
+      </div>
+      <div class="hero-image">
+        <img src="Portfolio/image2/gem1x1.png" alt="Profile Photo">
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <h2>About Me</h2>
+      <h3>I'm a second-year BSIT student specializing in <b>Application and Web Development</b>. Passionate about technology and creativity, I enjoy building projects that help me grow as a developer. This portfolio showcases my projects, achievements, and certifications as I continue to learn and improve. Every project is a step toward my goal of becoming a skilled developer and reaching my full potential.</h3>
+    </section>
+
+    <!-- Navigation Cards -->
+    <div class="card-container">
+      <div class="card" onclick="scrollToSection('projects')">PROJECTS</div>
+      <div class="card" onclick="scrollToSection('certificates')">CERTIFICATES</div>
+      <div class="card" onclick="scrollToSection('skills')">SKILLS</div>
+      <div class="card" onclick="scrollToSection('socials')">SOCIALS</div>
+    </div>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+      <h2>PRO<span>JECTS</span></h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <img src="Portfolio/image2/NuQeust.png" alt="Project 1">
+          <div class="project-info">
+            <h3>Nu Quest</h3>
+            <p>An enrollment system for each campus</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="Portfolio/image2/imagemap.png" alt="Project 2">
+          <div class="project-info">
+            <h3>Nu Clark Image Mapping</h3>
+            <p>Clicking certain parts of an image then proceeding into that object</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="certificates-section" id="certificates">
+      <h2>CERTI<span>FICATES</span></h2>
+      <div class="cert-grid">
+
+        <div class="cert-card">
+          <img src="Portfolio/image2/ComTiaCert.png" alt="CompTIA ITF+">
+          <div class="cert-info">
+            <h3>CompTIA ITF+</h3>
+            <p>IT Fundamentals. March 3, 2025</p>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <img src="Portfolio/image2/DatabaseCert.png" alt="IT Specialist Databases">
+          <div class="cert-info">
+            <h3>IT Specialist — Databases</h3>
+            <p>Information Technology Specialist. February 4, 2026</p>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <img src="Portfolio/image2/HtmlCert.png" alt="IT Specialist HTML and CSS">
+          <div class="cert-info">
+            <h3>IT Specialist — HTML and CSS</h3>
+            <p>Information Technology Specialist. May 28, 2026</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="socials-section" id="skills">
+      <h2>SKI<span>LLS</span></h2>
+      <div class="socials-grid">
+        <a class="social-link">HTML & CSS</a>
+        <a class="social-link">MySQL</a>
+        <a class="social-link">Python</a>
+        <a class="social-link">Java</a>
+      </div>
+    </section>
+
+    <!-- Socials Section -->
+    <section class="socials-section" id="socials">
+      <h2>SOC<span>IALS</span></h2>
+      <div class="socials-grid">
+        <a class="social-link" href="https://www.facebook.com/Nogiimue.palma" target="_blank">Facebook</a>
+        <a class="social-link2" href="https://www.instagram.com/nyoggske_/" target="_blank">Instagram</a>
+        <a class="social-link" href="https://mail.google.com" target="_blank">Gmail</a>
+        <a class="social-link">Contact: 09486533267</a>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
